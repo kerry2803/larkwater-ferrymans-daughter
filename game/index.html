@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode One: The Ferryman's Daughter of Larkwater</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0a1622; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #f4f1e4;
+    overscroll-behavior: contain;
+    touch-action: manipulation;
+  }
+  #stage { width: 1280px; margin: 0 auto; }
+  canvas#lake { display: block; width: 1280px; height: 720px; background: #16264a; }
+  #control-bar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(#122636, #0a1a28);
+    border-top: 2px solid rgba(255, 214, 140, 0.45);
+  }
+  #control-bar button {
+    font: 700 15px "Segoe UI", system-ui, sans-serif;
+    color: #f4f1e4;
+    background: #1d3a4f;
+    border: 1.6px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 11px 13px;
+    flex: none;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  #control-bar button:hover { background: #28506c; }
+  #control-bar button:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
+  #btn-cast {
+    background: #b87716;
+    border-color: #ffd98a;
+    color: #fff8e6;
+    font-size: 17px;
+    padding: 12px 20px;
+  }
+  #btn-cast:hover { background: #d98f26; }
+  #status-line {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(244, 241, 228, 0.92);
+    padding-left: 6px;
+  }
+  #autotest-output {
+    width: 1280px;
+    margin: 0 auto;
+    padding: 16px;
+    font: 15px ui-monospace, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    background: #0d1c28;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #control-bar button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="lake" width="1280" height="720" role="img"
+    aria-label="Sella fishing from the lantern dock on Lake Larkwater. Use Space to cast, hook and reel; keys 1 to 3 change fishing spot; L opens the day log and tackle shop."></canvas>
+  <div id="control-bar">
+    <button id="btn-cast" type="button">🎣 Cast / Reel</button>
+    <button type="button" data-spot="0">1 ⚓ Dock</button>
+    <button type="button" data-spot="1">2 🌿 Reed Bay</button>
+    <button type="button" data-spot="2">3 🔔 Hollow</button>
+    <button id="btn-ledger" type="button">📒 Log &amp; Shop</button>
+    <button id="btn-endday" type="button">🌙 End day</button>
+    <button id="btn-pause" type="button" aria-label="Pause">⏸</button>
+    <button id="btn-sound" type="button">🔊 Sound</button>
+    <button id="btn-help" type="button">? Help</button>
+    <button id="btn-restart" type="button" aria-label="Restart">↺</button>
+    <p id="status-line" role="status" aria-live="polite">Loading Larkwater…</p>
+  </div>
+</div>
+<pre id="autotest-output" hidden></pre>
+<script>
+  window.addEventListener("error", function (event) {
+    var el = document.getElementById("autotest-output");
+    el.hidden = false;
+    el.textContent += "\nPAGE ERROR: " + event.message;
+    document.title = "PAGE ERROR";
+  });
+</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
